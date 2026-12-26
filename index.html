@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Expense Tracker</title>
+
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body class="min-h-screen bg-slate-50 text-slate-800">
+
+    <main class="max-w-7xl mx-auto px-4 py-8 md:px-8">
+
+        <!-- Header -->
+        <header class="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between mb-8">
+            <div>
+                <h1 class="text-3xl font-bold tracking-tight text-slate-900">
+                    Expense Tracker
+                </h1>
+                <p class="text-slate-500 mt-1">Manage your money, understand your spending.</p>
+            </div>
+
+            <div class="flex items-center gap-2 bg-white border border-slate-200 rounded-xl px-4 py-2.5 shadow-sm">
+                <svg class="w-5 h-5 text-emerald-600" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 6v12m-4-8h6a2 2 0 1 1 0 4H9a2 2 0 1 0 0 4h7"/>
+                </svg>
+                <span class="text-sm font-semibold">Personal Finance</span>
+            </div>
+        </header>
+
+        <!-- Dashboard Cards -->
+        <section class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 mb-6">
+
+            <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm">
+                <div class="flex justify-between items-center">
+                    <p class="text-sm font-medium text-slate-500">Total Income</p>
+                    <span class="bg-emerald-50 text-emerald-600 p-2 rounded-xl">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M12 19V5m-7 7 7-7 7 7"/>
+                        </svg>
+                    </span>
+                </div>
+                <h2 id="total_income" class="text-2xl font-bold mt-4 text-slate-900">Rs. 0.00</h2>
+                <p class="text-xs text-slate-400 mt-2">All recorded income</p>
+            </div>
+
+            <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm">
+                <div class="flex justify-between items-center">
+                    <p class="text-sm font-medium text-slate-500">Total Expenses</p>
+                    <span class="bg-rose-50 text-rose-600 p-2 rounded-xl">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M12 5v14m7-7-7 7-7-7"/>
+                        </svg>
+                    </span>
+                </div>
+                <h2 id="total_expenses" class="text-2xl font-bold mt-4 text-slate-900">Rs. 0.00</h2>
+                <p class="text-xs text-slate-400 mt-2">All recorded expenses</p>
+            </div>
+
+            <div class="bg-slate-900 rounded-2xl p-6 shadow-sm">
+                <div class="flex justify-between items-center">
+                    <p class="text-sm font-medium text-slate-300">Available Balance</p>
+                    <span class="bg-white/10 text-emerald-400 p-2 rounded-xl">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M3 7h18v12H3zM3 7l3-3h12l3 3M16 13h2"/>
+                        </svg>
+                    </span>
+                </div>
+                <h2 id="Balance" class="text-2xl font-bold mt-4 text-white">Rs. 0.00</h2>
+                <p class="text-xs text-slate-400 mt-2">Income minus expenses</p>
+            </div>
+
+        </section>
+
+        <!-- Chart and Form -->
+        <section class="grid grid-cols-1 lg:grid-cols-5 gap-6 mb-8">
+
+            <!-- Chart -->
+            <div class="lg:col-span-3 bg-white border border-slate-200 rounded-2xl p-6 shadow-sm">
+                <div class="mb-5">
+                    <h2 class="text-lg font-bold text-slate-900">Financial Overview</h2>
+                    <p class="text-sm text-slate-500 mt-1">Income compared with expenses</p>
+                </div>
+
+                <div class="relative w-full h-72">
+                    <canvas id="incomeExpenseChart"></canvas>
+                </div>
+            </div>
+
+            <!-- Transaction Form -->
+            <div id="form_div" class="lg:col-span-2 bg-white border border-slate-200 rounded-2xl p-6 shadow-sm">
+                <div class="mb-5">
+                    <h2 class="text-lg font-bold text-slate-900">Add Transaction</h2>
+                    <p class="text-sm text-slate-500 mt-1">Record your income or expenses.</p>
+                </div>
+
+                <form id="form" class="space-y-4">
+
+                    <div>
+                        <label for="title" class="block text-sm font-medium text-slate-700 mb-1.5">Transaction Title</label>
+                        <input type="text" id="title" placeholder="e.g. Grocery shopping"
+                            class="w-full rounded-xl border border-slate-200 px-4 py-3 text-sm outline-none focus:border-emerald-500 focus:ring-2 focus:ring-emerald-100"
+                            required>
+                    </div>
+
+                    <div>
+                        <label for="amount" class="block text-sm font-medium text-slate-700 mb-1.5">Amount</label>
+                        <input type="number" id="amount" placeholder="Enter amount" min="0.01" step="0.01"
+                            class="w-full rounded-xl border border-slate-200 px-4 py-3 text-sm outline-none focus:border-emerald-500 focus:ring-2 focus:ring-emerald-100"
+                            required>
+                    </div>
+
+                    <div>
+                        <label for="tran_type" class="block text-sm font-medium text-slate-700 mb-1.5">Transaction Type</label>
+                        <select id="tran_type" required
+                            class="w-full rounded-xl border border-slate-200 px-4 py-3 text-sm bg-white outline-none focus:border-emerald-500 focus:ring-2 focus:ring-emerald-100">
+                            <option value="" disabled selected>Select type</option>
+                            <option value="income">Income</option>
+                            <option value="expense">Expense</option>
+                        </select>
+                    </div>
+
+                    <div>
+                        <label for="date" class="block text-sm font-medium text-slate-700 mb-1.5">Date</label>
+                        <input type="date" id="date"
+                            class="w-full rounded-xl border border-slate-200 px-4 py-3 text-sm outline-none focus:border-emerald-500 focus:ring-2 focus:ring-emerald-100"
+                            required>
+                    </div>
+
+                    <button type="submit" id="tran_Btn"
+                        class="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-semibold rounded-xl py-3 transition-colors">
+                        + Add Transaction
+                    </button>
+
+                    <button type="button" id="cancelEdit"
+                        class="hidden w-full bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold rounded-xl py-3 transition-colors">
+                        Cancel Editing
+                    </button>
+
+                </form>
+            </div>
+        </section>
+
+        <!-- Transaction History -->
+        <section class="bg-white border border-slate-200 rounded-2xl shadow-sm overflow-hidden">
+
+            <div class="p-6 border-b border-slate-100">
+                <div class="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
+                    <div>
+                        <h2 class="text-lg font-bold text-slate-900">Transaction History</h2>
+                        <p class="text-sm text-slate-500 mt-1">View and manage your transactions.</p>
+                    </div>
+
+                    <div class="flex flex-col sm:flex-row gap-3">
+
+                        <!-- Search -->
+                        <div class="relative">
+                            <svg class="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-400"
+                                fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                <circle cx="11" cy="11" r="7"/>
+                                <path stroke-linecap="round" d="m16 16 4 4"/>
+                            </svg>
+                            <input type="text" id="search" placeholder="Search transactions..."
+                                class="w-full sm:w-56 rounded-xl border border-slate-200 pl-9 pr-4 py-2.5 text-sm outline-none focus:border-emerald-500 focus:ring-2 focus:ring-emerald-100">
+                        </div>
+
+                        <!-- Filter -->
+                        <div class="relative">
+                            <svg class="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-400 pointer-events-none"
+                                fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M7 12h10m-7 6h4"/>
+                            </svg>
+                            <select id="fil_type"
+                                class="w-full sm:w-40 appearance-none rounded-xl border border-slate-200 pl-9 pr-4 py-2.5 text-sm bg-white outline-none focus:border-emerald-500 focus:ring-2 focus:ring-emerald-100">
+                                <option value="all" selected>All Types</option>
+                                <option value="income">Income</option>
+                                <option value="expense">Expense</option>
+                            </select>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+
+            <!-- Transaction rows are generated by JavaScript -->
+            <div id="tran_history" class="divide-y divide-slate-100"></div>
+
+        </section>
+
+        <footer class="text-center text-xs text-slate-400 mt-8">
+            Expense Tracker · Manage your finances with clarity.
+        </footer>
+
+    </main>
+
+    <script type="module" src="script.js"></script>
+</body>
+</html>
